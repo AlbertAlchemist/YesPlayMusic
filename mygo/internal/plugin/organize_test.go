@@ -92,3 +92,21 @@ func TestThePlaylistOrganizer(t *testing.T) {
 		t.Errorf("without times: %+v", v)
 	}
 }
+
+// The fork is a source of its own: with the id of the one it came from, an
+// update of that would take its place.
+func TestTheNeteaseForkIsItsOwnSource(t *testing.T) {
+	s, err := StartSource(filepath.Join("..", "..", "..", "plugins", "netease"), SourceOptions{DataRoot: t.TempDir(), Language: "zh-CN", AppVersion: "3.2.0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(s.Close)
+	if s.ID() != "albertalchemist.netease" {
+		t.Errorf("id %q", s.ID())
+	}
+	for _, op := range []Op{OpPlaylists, OpCreatePlaylist, OpRenamePlaylist, OpDeletePlaylist, OpStream, OpSignIn} {
+		if !s.Can(op) {
+			t.Errorf("it can't %s", op)
+		}
+	}
+}
