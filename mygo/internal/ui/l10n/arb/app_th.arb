@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "ข้อความคอนโซล เหตุการณ์วงจรชีวิต และผลลัพธ์การเรียกใช้งานในเซสชันนี้จะแสดงที่นี่",
   "explicitContent": "เนื้อหาโจ่งแจ้ง",
   "settingsDynamicBackdrop": "พื้นหลังเบลอ",
-  "settingsDynamicBackdropHint": "ใช้ภาพปกอัลบั้มที่เบลอเป็นพื้นหลังในหน้ากำลังเล่น"
+  "settingsDynamicBackdropHint": "ใช้ภาพปกอัลบั้มที่เบลอเป็นพื้นหลังในหน้ากำลังเล่น",
+  "playlistSortBy": "เรียงเพลย์ลิสต์",
+  "playlistGroupBy": "จัดกลุ่มเพลย์ลิสต์",
+  "playlistNewGroup": "กลุ่มใหม่",
+  "playlistGroupNameHint": "ชื่อกลุ่ม เช่น เรียน",
+  "menuMoveToGroup": "ย้ายไปยังกลุ่ม",
+  "menuLeaveGroup": "นำออกจากกลุ่ม",
+  "capOrganizePlaylists": "จัดระเบียบเพลย์ลิสต์"
 }

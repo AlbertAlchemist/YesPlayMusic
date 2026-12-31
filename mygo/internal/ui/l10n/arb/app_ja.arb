@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "このアプリセッションのコンソール出力、ライフサイクルイベント、呼び出し結果がここに表示されます",
   "explicitContent": "露骨な表現を含むコンテンツ",
   "settingsDynamicBackdrop": "背景のぼかし",
-  "settingsDynamicBackdropHint": "再生中の画面の背景にぼかしたアルバムアートを使用します"
+  "settingsDynamicBackdropHint": "再生中の画面の背景にぼかしたアルバムアートを使用します",
+  "playlistSortBy": "プレイリストの並べ替え",
+  "playlistGroupBy": "プレイリストのグループ化",
+  "playlistNewGroup": "新規グループ",
+  "playlistGroupNameHint": "グループ名（例：勉強）",
+  "menuMoveToGroup": "グループに移動",
+  "menuLeaveGroup": "グループから外す",
+  "capOrganizePlaylists": "プレイリストの整理"
 }

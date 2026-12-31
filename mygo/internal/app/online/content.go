@@ -320,11 +320,21 @@ func (c *Content) AddToPlaylist(t *model.Track, playlist string, done func(error
 // CreatePlaylistWith makes a playlist in t's source with t in it, and tells
 // done how it went on the main thread.
 func (c *Content) CreatePlaylistWith(t *model.Track, name string, done func(error)) {
+	c.createPlaylist(t.Source, name, t, done)
+}
+
+// CreatePlaylist makes an empty playlist in a source, and tells done how it
+// went on the main thread.
+func (c *Content) CreatePlaylist(source, name string, done func(error)) {
+	c.createPlaylist(source, name, nil, done)
+}
+
+func (c *Content) createPlaylist(source, name string, t *model.Track, done func(error)) {
 	go func() {
-		err := error(&model.SourceMissing{ID: t.Source})
-		if s := c.Plugin(t.Source); s != nil {
+		err := error(&model.SourceMissing{ID: source})
+		if s := c.Plugin(source); s != nil {
 			var pl *model.Playlist
-			if pl, err = s.CreatePlaylist(name); err == nil && pl != nil && s.Can(plugin.OpAddToPlaylist) {
+			if pl, err = s.CreatePlaylist(name); err == nil && pl != nil && t != nil && s.Can(plugin.OpAddToPlaylist) {
 				err = s.AddToPlaylist(pl.ID, []string{t.ID})
 			}
 		}

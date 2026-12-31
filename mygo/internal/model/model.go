@@ -150,12 +150,31 @@ type Playlist struct {
 	Plays       int
 	Tracks      []*Track // a few of its songs, as charts show them
 	Tags        []Tag
+	Created     time.Time // zero when unknown
+	Themes      []string  // what it is for, as its source files it: a mood, a genre
 }
 
 // Tag is a kind of song in a playlist, and how many songs are of it.
 type Tag struct {
 	Name  string
 	Count int
+}
+
+// PlaylistView is how a plugin lists the library's playlists, and the ways the
+// user can choose from.
+type PlaylistView struct {
+	Sorts, Groupings []PlaylistChoice
+	Sort, Grouping   string // the ID of the ones in use
+	Sections         []PlaylistSection
+}
+
+// PlaylistChoice is a way to list playlists.
+type PlaylistChoice struct{ ID, Label string }
+
+// PlaylistSection is playlists by ID, under a title or with none.
+type PlaylistSection struct {
+	Title string
+	IDs   []string
 }
 
 // PlaylistRow is a song of a playlist, and when it was put there.

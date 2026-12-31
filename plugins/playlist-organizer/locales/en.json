@@ -1,0 +1,14 @@
+{
+  "歌单整理": "Playlist Organizer",
+  "给音乐库的歌单排序，并按主题、自己的分组或创建年份分类。只在本机保存，不改动音乐平台上的歌单。": "Sorts the library's playlists and groups them by theme, your own groups or year created. Kept on this computer; playlists on the music service are not changed.",
+  "默认顺序": "Default order",
+  "最近创建": "Newest first",
+  "最早创建": "Oldest first",
+  "名称 A-Z": "Name A-Z",
+  "歌曲最多": "Most songs",
+  "不分组": "No groups",
+  "按主题": "By theme",
+  "按创建年份": "By year created",
+  "未分组": "Ungrouped",
+  "创建时间未知": "Unknown year"
+}

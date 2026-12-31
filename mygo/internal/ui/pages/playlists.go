@@ -3,6 +3,7 @@ package pages
 import (
 	"github.com/qier222/YesPlayMusic/mygo/internal/ui/assets"
 	"math"
+	"strconv"
 	"strings"
 	"time"
 
@@ -78,9 +79,11 @@ func onlineMeta(pl *model.Playlist, ownerFirst bool) string {
 	return pl.Owner
 }
 
-// playlistGrid is the user's playlists, four in a row.
+// playlistGrid is the user's playlists, four in a row, as the plugin that
+// organizes them has them.
 func (l *Library) playlistGrid(source string) {
-	shown := ui.NewMemoFunc(func() []model.Playlist {
+	l.organizer.follow(l.Pages)
+	groups := ui.NewMemoFunc(func() []playlistGroup {
 		tab := l.playlistTab.Get()
 		var out []model.Playlist
 		for _, pl := range l.Playlists.List().Get() {
@@ -88,22 +91,54 @@ func (l *Library) playlistGrid(source string) {
 				out = append(out, pl)
 			}
 		}
-		return out
+		return inSections(out, l.organizer.view.Get())
 	}, nil)
-	ui.DynamicOn(l.playlistTab.Get, func(tab int) {
-		scroll := l.scrolls.at("library/" + source + "/playlists/" + string(rune('0'+tab)))
-		grid := ui.ScrollView().TrackScroll(scroll).Scrollbars(false)
-		width := grid.Size()
-		card := func() float32 { return float32(math.Floor(float64((laidWidth(width) - 80 - 3*16) / 4))) }
-		grid.Style(s.Size(s.Fill)).Children(func() {
-			ui.Row().Style(s.Wrap(true), s.Gap(16), s.Padding(8, 40, 120)).Children(func() {
-				// A playlist renamed is made again, with its new name.
-				ui.For(shown.Get, func(pl model.Playlist) string { return pl.ID + "\x00" + pl.Name }, func(pl model.Playlist) {
-					l.playlistCard(pl, card)
+	l.playlistBar(source)
+	type look struct {
+		tab         int
+		sort, group string
+	}
+	ui.DynamicOn(func() look {
+		at := look{tab: l.playlistTab.Get()}
+		if v := l.organizer.view.Get(); v != nil {
+			at.sort, at.group = v.Sort, v.Grouping
+		}
+		return at
+	}, func(at look) {
+		ui.Box().Style(s.Grow(1), s.MinHeight(0), s.Width(s.Fill)).Children(func() {
+			scroll := l.scrolls.at("library/" + source + "/playlists/" + string(rune('0'+at.tab)) + "/" + at.sort + "/" + at.group)
+			grid := ui.ScrollView().TrackScroll(scroll).Scrollbars(false)
+			width := grid.Size()
+			card := func() float32 { return float32(math.Floor(float64((laidWidth(width) - 80 - 3*16) / 4))) }
+			grid.Style(s.Size(s.Fill)).Children(func() {
+				ui.Column().Style(s.Padding(20, 40, 120), s.Gap(28)).Children(func() {
+					ui.For(groups.Get, func(g playlistGroup) string { return g.title }, func(g playlistGroup) {
+						l.playlistSection(g.title, func() []model.Playlist { return groupTitled(groups.Get(), g.title) }, card)
+					})
 				})
 			})
+			edgeFade(scroll)
 		})
-		edgeFade(scroll)
+	})
+}
+
+// playlistSection is a group of playlists under its title, or without one
+// when they are not grouped.
+func (l *Library) playlistSection(title string, shown func() []model.Playlist, card func() float32) {
+	ui.Column().Style(s.Gap(14)).Children(func() {
+		if title != "" {
+			ui.Row().Style(s.Gap(8), s.Align(s.End)).Children(func() {
+				ui.Text(title).Style(theme.Text(18, 700, theme.Semi), s.TextColor(theme.Ink), s.SingleLine(true), s.MinWidth(0))
+				ui.Text(func() string { return strconv.Itoa(len(shown())) }).
+					Style(theme.Text(12, 600, theme.Body), theme.Digits, s.TextColor(theme.Faint), s.NoShrink(true), s.MarginBottom(2))
+			})
+		}
+		ui.Row().Style(s.Wrap(true), s.Gap(16)).Children(func() {
+			// A playlist renamed is made again, with its new name.
+			ui.For(shown, func(pl model.Playlist) string { return pl.ID + "\x00" + pl.Name }, func(pl model.Playlist) {
+				l.playlistCard(pl, card)
+			})
+		})
 	})
 }
 
@@ -170,15 +205,16 @@ func (l *Library) collectionCard(name, cover string, subtitle func() string, one
 
 // playlistAsks ask for a playlist's new name, and whether to delete it.
 type playlistAsks struct {
-	renaming, removal *ui.Signal[bool]
-	of                *ui.Signal[model.Playlist]
+	renaming, removal, grouping *ui.Signal[bool]
+	of                          *ui.Signal[model.Playlist]
 }
 
 func (a *playlistAsks) rename(pl model.Playlist) { a.of.Set(pl); a.renaming.Set(true) }
 func (a *playlistAsks) remove(pl model.Playlist) { a.of.Set(pl); a.removal.Set(true) }
+func (a *playlistAsks) group(pl model.Playlist)  { a.of.Set(pl); a.grouping.Set(true) }
 
 func newPlaylistAsks() *playlistAsks {
-	return &playlistAsks{renaming: ui.NewSignal(false), removal: ui.NewSignal(false), of: ui.NewSignalFunc(model.Playlist{}, nil)}
+	return &playlistAsks{renaming: ui.NewSignal(false), removal: ui.NewSignal(false), grouping: ui.NewSignal(false), of: ui.NewSignalFunc(model.Playlist{}, nil)}
 }
 
 // playlistDialogs are the dialogs of playlistAsks.
@@ -205,6 +241,20 @@ func (p *Pages) playlistDialogs() {
 			})
 		}
 		widget.DialogField(name, l10n.PlaylistNameHint(), widget.NameLimit, done)
+		return widget.DialogAction{Label: l10n.ActionConfirm(), Do: done, Ready: func() bool { return strings.TrimSpace(name.Get()) != "" }}
+	})
+	widget.Dialog(a.grouping, "folder", l10n.PlaylistNewGroup(), func() widget.DialogAction {
+		pl := ui.Untrack(a.of.Get)
+		name := ui.NewSignal("")
+		done := func() {
+			group := strings.TrimSpace(ui.Untrack(name.Get))
+			if group == "" {
+				return
+			}
+			a.grouping.Set(false)
+			p.moveToGroup(pl, group)
+		}
+		widget.DialogField(name, l10n.PlaylistGroupNameHint(), widget.NameLimit, done)
 		return widget.DialogAction{Label: l10n.ActionConfirm(), Do: done, Ready: func() bool { return strings.TrimSpace(name.Get()) != "" }}
 	})
 	ui.DynamicOn(func() string { return l10n.PlaylistDeleteTitle(a.of.Get().Name) }, func(title string) {

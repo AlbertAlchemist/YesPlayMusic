@@ -178,7 +178,19 @@ func (s *Source) playlist(j obj) *model.Playlist {
 		Images: images, Description: str(j["description"]), Owner: str(j["owner"]),
 		Subtitle: str(j["subtitle"]), Count: intOf(j["trackCount"]), Mine: j["mine"] == true,
 		Tags: tagsOf(j["tags"]), Saved: j["saved"] == true, Fixed: j["fixed"] == true, Plays: intOf(j["plays"]),
-		Tracks: s.tracks(j["tracks"])}
+		Tracks: s.tracks(j["tracks"]), Created: timeOf(j["created"]), Themes: textsOf(j["themes"])}
+}
+
+// textsOf is the texts of a list, without those that are empty.
+func textsOf(v any) []string {
+	list, _ := v.([]any)
+	var out []string
+	for _, x := range list {
+		if text := str(x); text != "" {
+			out = append(out, text)
+		}
+	}
+	return out
 }
 
 func tagsOf(v any) []model.Tag {

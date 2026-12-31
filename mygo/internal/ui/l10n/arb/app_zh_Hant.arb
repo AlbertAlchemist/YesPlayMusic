@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "本次應用程式執行期間的控制台輸出、生命週期事件和呼叫結果會顯示在這裡",
   "explicitContent": "露骨內容",
   "settingsDynamicBackdrop": "模糊背景",
-  "settingsDynamicBackdropHint": "在播放頁面使用模糊的專輯封面作為背景"
+  "settingsDynamicBackdropHint": "在播放頁面使用模糊的專輯封面作為背景",
+  "playlistSortBy": "歌單排序",
+  "playlistGroupBy": "歌單分組",
+  "playlistNewGroup": "新增群組",
+  "playlistGroupNameHint": "群組名稱，例如「讀書」",
+  "menuMoveToGroup": "移至群組",
+  "menuLeaveGroup": "移出群組",
+  "capOrganizePlaylists": "整理歌單"
 }

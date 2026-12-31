@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "Bu oturumdaki konsol çıktıları, yaşam döngüsü olayları ve çağrı sonuçları burada görünür",
   "explicitContent": "Müstehcen içerik",
   "settingsDynamicBackdrop": "Bulanık arka plan",
-  "settingsDynamicBackdropHint": "Şimdi Çalınan ekranında bulanık albüm kapağını arka plan olarak kullan"
+  "settingsDynamicBackdropHint": "Şimdi Çalınan ekranında bulanık albüm kapağını arka plan olarak kullan",
+  "playlistSortBy": "Çalma listelerini sırala",
+  "playlistGroupBy": "Çalma listelerini grupla",
+  "playlistNewGroup": "Yeni Grup",
+  "playlistGroupNameHint": "Grup adı, örn. Ders",
+  "menuMoveToGroup": "Gruba Taşı",
+  "menuLeaveGroup": "Gruptan Çıkar",
+  "capOrganizePlaylists": "Çalma listelerini düzenle"
 }

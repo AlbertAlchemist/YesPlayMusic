@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "Wyjście konsoli, zdarzenia cyklu życia i wyniki wywołań z tej sesji pojawią się tutaj",
   "explicitContent": "Treści dla dorosłych",
   "settingsDynamicBackdrop": "Rozmyte tło",
-  "settingsDynamicBackdropHint": "Użyj rozmytej okładki albumu jako tła na ekranie odtwarzania"
+  "settingsDynamicBackdropHint": "Użyj rozmytej okładki albumu jako tła na ekranie odtwarzania",
+  "playlistSortBy": "Sortuj playlisty",
+  "playlistGroupBy": "Grupuj playlisty",
+  "playlistNewGroup": "Nowa grupa",
+  "playlistGroupNameHint": "Nazwa grupy, np. Nauka",
+  "menuMoveToGroup": "Przenieś do grupy",
+  "menuLeaveGroup": "Usuń z grupy",
+  "capOrganizePlaylists": "Porządkowanie playlist"
 }

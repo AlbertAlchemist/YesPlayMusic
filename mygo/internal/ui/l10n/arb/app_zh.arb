@@ -1602,5 +1602,19 @@
   "settingsDynamicBackdrop": "模糊背景",
   "@settingsDynamicBackdrop": { "description": "Toggle label for enabling the blurred cover backdrop on Now Playing" },
   "settingsDynamicBackdropHint": "将模糊后的专辑封面用作正在播放页的背景",
-  "@settingsDynamicBackdropHint": { "description": "Hint under the blurred background toggle in Appearance settings" }
+  "@settingsDynamicBackdropHint": { "description": "Hint under the blurred background toggle in Appearance settings" },
+  "playlistSortBy": "歌单排序",
+  "@playlistSortBy": { "description": "Accessible name of the dropdown that orders the library's playlists" },
+  "playlistGroupBy": "歌单分组",
+  "@playlistGroupBy": { "description": "Accessible name of the dropdown that groups the library's playlists" },
+  "playlistNewGroup": "新建分组",
+  "@playlistNewGroup": { "description": "Menu item and dialog title: make a new group for a playlist" },
+  "playlistGroupNameHint": "分组名字，例如「学习」",
+  "@playlistGroupNameHint": { "description": "Hint in the field for the name of a new playlist group" },
+  "menuMoveToGroup": "移到分组",
+  "@menuMoveToGroup": { "description": "Menu item of a playlist: opens the groups to move it to" },
+  "menuLeaveGroup": "移出分组",
+  "@menuLeaveGroup": { "description": "Menu item of a playlist: takes it out of its group" },
+  "capOrganizePlaylists": "整理歌单",
+  "@capOrganizePlaylists": { "description": "Capability of a plugin: sorts and groups the library's playlists" }
 }

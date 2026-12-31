@@ -1,0 +1,10 @@
+{
+  "id": "albertalchemist.playlist-organizer",
+  "name": "歌单整理",
+  "version": "1.0.0",
+  "description": "给音乐库的歌单排序，并按主题、自己的分组或创建年份分类。只在本机保存，不改动音乐平台上的歌单。",
+  "author": "AlbertAlchemist",
+  "icon": "icon.png",
+  "minAppVersion": "3.2.0",
+  "main": "index.js"
+}

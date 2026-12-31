@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "Les messages console, événements de cycle de vie et résultats d’appels de cette session apparaîtront ici",
   "explicitContent": "Contenu explicite",
   "settingsDynamicBackdrop": "Arrière-plan flouté",
-  "settingsDynamicBackdropHint": "Utiliser la pochette floutée comme arrière-plan dans Lecture en cours"
+  "settingsDynamicBackdropHint": "Utiliser la pochette floutée comme arrière-plan dans Lecture en cours",
+  "playlistSortBy": "Trier les playlists",
+  "playlistGroupBy": "Grouper les playlists",
+  "playlistNewGroup": "Nouveau groupe",
+  "playlistGroupNameHint": "Nom du groupe, p. ex. Travail",
+  "menuMoveToGroup": "Déplacer vers un groupe",
+  "menuLeaveGroup": "Retirer du groupe",
+  "capOrganizePlaylists": "Organiser les playlists"
 }

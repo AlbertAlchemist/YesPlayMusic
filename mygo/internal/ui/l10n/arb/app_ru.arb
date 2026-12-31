@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "Вывод консоли, события жизненного цикла и результаты вызовов за этот сеанс приложения появятся здесь",
   "explicitContent": "Контент для взрослых",
   "settingsDynamicBackdrop": "Размытый фон",
-  "settingsDynamicBackdropHint": "Использовать размытую обложку альбома как фон на экране плеера"
+  "settingsDynamicBackdropHint": "Использовать размытую обложку альбома как фон на экране плеера",
+  "playlistSortBy": "Сортировка плейлистов",
+  "playlistGroupBy": "Группировка плейлистов",
+  "playlistNewGroup": "Новая группа",
+  "playlistGroupNameHint": "Название группы, напр. «Учёба»",
+  "menuMoveToGroup": "Переместить в группу",
+  "menuLeaveGroup": "Убрать из группы",
+  "capOrganizePlaylists": "Упорядочивание плейлистов"
 }

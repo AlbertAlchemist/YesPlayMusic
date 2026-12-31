@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "Saídas do console, eventos de ciclo de vida e resultados de chamadas desta sessão aparecerão aqui",
   "explicitContent": "Conteúdo explícito",
   "settingsDynamicBackdrop": "Fundo desfocado",
-  "settingsDynamicBackdropHint": "Usar a capa desfocada do álbum como fundo na tela Tocando agora"
+  "settingsDynamicBackdropHint": "Usar a capa desfocada do álbum como fundo na tela Tocando agora",
+  "playlistSortBy": "Ordenar playlists",
+  "playlistGroupBy": "Agrupar playlists",
+  "playlistNewGroup": "Novo grupo",
+  "playlistGroupNameHint": "Nome do grupo, ex.: Estudo",
+  "menuMoveToGroup": "Mover para um grupo",
+  "menuLeaveGroup": "Remover do grupo",
+  "capOrganizePlaylists": "Organizar playlists"
 }

@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "Đầu ra bảng điều khiển, sự kiện vòng đời và kết quả gọi hàm trong phiên này sẽ hiển thị tại đây",
   "explicitContent": "Nội dung nhạy cảm",
   "settingsDynamicBackdrop": "Nền mờ",
-  "settingsDynamicBackdropHint": "Dùng ảnh bìa album đã làm mờ làm nền trên màn hình Đang phát"
+  "settingsDynamicBackdropHint": "Dùng ảnh bìa album đã làm mờ làm nền trên màn hình Đang phát",
+  "playlistSortBy": "Sắp xếp danh sách phát",
+  "playlistGroupBy": "Nhóm danh sách phát",
+  "playlistNewGroup": "Nhóm mới",
+  "playlistGroupNameHint": "Tên nhóm, vd. Học tập",
+  "menuMoveToGroup": "Chuyển vào nhóm",
+  "menuLeaveGroup": "Xóa khỏi nhóm",
+  "capOrganizePlaylists": "Sắp xếp danh sách phát"
 }

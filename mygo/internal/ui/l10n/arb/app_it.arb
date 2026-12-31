@@ -682,5 +682,12 @@
   "pluginDiagnosticsEmptySub": "Output della console, eventi del ciclo di vita e risultati delle chiamate di questa sessione appariranno qui",
   "explicitContent": "Contenuto esplicito",
   "settingsDynamicBackdrop": "Sfondo sfocato",
-  "settingsDynamicBackdropHint": "Usa la copertina sfocata come sfondo nella schermata di riproduzione"
+  "settingsDynamicBackdropHint": "Usa la copertina sfocata come sfondo nella schermata di riproduzione",
+  "playlistSortBy": "Ordina playlist",
+  "playlistGroupBy": "Raggruppa playlist",
+  "playlistNewGroup": "Nuovo gruppo",
+  "playlistGroupNameHint": "Nome del gruppo, ad es. Studio",
+  "menuMoveToGroup": "Sposta in un gruppo",
+  "menuLeaveGroup": "Rimuovi dal gruppo",
+  "capOrganizePlaylists": "Organizza playlist"
 }

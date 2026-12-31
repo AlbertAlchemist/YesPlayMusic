@@ -430,6 +430,9 @@ func (p *Pages) playlistMenu(pl model.Playlist, meta string, play, shuffle func(
 		}
 		m.groups = append(m.groups, []menuEntry{{icon: icon, label: label, do: func() { p.toggleSavePlaylist(pl) }}})
 	}
+	if load := p.groupEntries(pl); load != nil {
+		m.groups = append(m.groups, []menuEntry{{icon: "folder", label: l10n.MenuMoveToGroup(), load: load}})
+	}
 	var own []menuEntry
 	if p.ownPlaylist(pl) && p.Playlists.Can(pl.Source, playlists.OpRename) {
 		own = append(own, menuEntry{icon: "edit", label: l10n.MenuRenamePlaylist(), do: func() { p.asks.rename(pl) }})
@@ -464,37 +467,49 @@ func (p *Pages) playlistTrackMenu(pl model.Playlist, t *model.Track) menu {
 	return m
 }
 
-// newList asks for the name of a playlist to make with a song in it.
+// newList asks for the name of a playlist to make, with a song in it or empty.
 type newList struct {
-	open *ui.Signal[bool]
-	with *ui.Signal[*model.Track]
+	open   *ui.Signal[bool]
+	with   *ui.Signal[*model.Track] // nil for an empty one
+	source string
 }
 
-func (n *newList) ask(t *model.Track) { n.with.Set(t); n.open.Set(true) }
+func (n *newList) ask(t *model.Track) { n.source = t.Source; n.with.Set(t); n.open.Set(true) }
+
+func (n *newList) askEmpty(source string) { n.source = source; n.with.Set(nil); n.open.Set(true) }
 
 // newListDialog is the dialog of newList.
 func (p *Pages) newListDialog() {
 	n := p.newList
 	widget.Dialog(n.open, "music", l10n.MenuCreatePlaylist(), func() widget.DialogAction {
-		t := ui.Untrack(n.with.Get)
+		t, source := ui.Untrack(n.with.Get), n.source
 		name := ui.NewSignal("")
 		done := func() {
 			v := strings.TrimSpace(ui.Untrack(name.Get))
-			if v == "" || t == nil {
+			if v == "" {
 				return
 			}
 			n.open.Set(false)
-			p.Content.CreatePlaylistWith(t, v, func(err error) {
+			made := func(err error) {
 				if err != nil {
 					p.Notify(l10n.Why(err, l10n.ToastCreatePlaylistFailed()))
 					return
 				}
-				p.Playlists.Changed(t.Source, "")
+				p.Playlists.Changed(source, "")
 				p.Notify(l10n.ToastPlaylistCreated(v))
-			})
+			}
+			if t == nil {
+				p.Content.CreatePlaylist(source, v, made)
+			} else {
+				p.Content.CreatePlaylistWith(t, v, made)
+			}
 		}
 		widget.DialogField(name, l10n.MenuPlaylistNamePlaceholder(), widget.NameLimit, done)
-		return widget.DialogAction{Label: l10n.MenuCreateAndAdd(), Do: done, Ready: func() bool { return strings.TrimSpace(name.Get()) != "" }}
+		label := l10n.MenuCreateAndAdd()
+		if t == nil {
+			label = l10n.ActionConfirm()
+		}
+		return widget.DialogAction{Label: label, Do: done, Ready: func() bool { return strings.TrimSpace(name.Get()) != "" }}
 	})
 }
 

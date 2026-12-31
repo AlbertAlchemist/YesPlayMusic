@@ -276,6 +276,17 @@ func (m *Manager) LyricsProviders() []SourceChoice {
 	return choices
 }
 
+// PlaylistOrganizer is the first enabled plugin that lists the library's
+// playlists its own way, nil when there is none.
+func (m *Manager) PlaylistOrganizer() *plugin.Source {
+	for _, s := range m.State().Plugins {
+		if s.Can(plugin.OpOrganizePlaylists) {
+			return s
+		}
+	}
+	return nil
+}
+
 // Chosen is the music source chosen: "local" or a plugin's id.
 func (m *Manager) Chosen() string { return m.o.Prefs.Source() }
 

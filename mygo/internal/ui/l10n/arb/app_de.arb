@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "Konsolenausgaben, Lebenszyklusereignisse und Aufrufergebnisse dieser App-Sitzung erscheinen hier",
   "explicitContent": "Explizite Inhalte",
   "settingsDynamicBackdrop": "Unscharfer Hintergrund",
-  "settingsDynamicBackdropHint": "Das weichgezeichnete Albumcover als Hintergrund im Player verwenden"
+  "settingsDynamicBackdropHint": "Das weichgezeichnete Albumcover als Hintergrund im Player verwenden",
+  "playlistSortBy": "Playlists sortieren",
+  "playlistGroupBy": "Playlists gruppieren",
+  "playlistNewGroup": "Neue Gruppe",
+  "playlistGroupNameHint": "Gruppenname, z. B. Lernen",
+  "menuMoveToGroup": "In Gruppe verschieben",
+  "menuLeaveGroup": "Aus Gruppe entfernen",
+  "capOrganizePlaylists": "Playlists ordnen"
 }

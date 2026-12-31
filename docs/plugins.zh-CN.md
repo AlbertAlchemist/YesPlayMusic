@@ -461,6 +461,16 @@ export async function playback() {
 
 在 `movePlaylistTrack` 中，`to` 是移除 `from` 处的项目后，被移动项目最终所在的从零开始的位置。
 
+### 整理音乐库的歌单
+
+不是音乐源的插件，也可以给当前音乐源的歌单排序和分组。应用只问第一个启用并导出 `organizePlaylists` 的插件，它给的选项显示成歌单上方的两个下拉框；没有这样的插件时，歌单保持音乐源的顺序。完整例子见 [playlist-organizer](../plugins/playlist-organizer)。
+
+| 函数 | 参数 | 返回 | 说明 |
+| --- | --- | --- | --- |
+| `organizePlaylists` | `{ source, playlists, sort?, group? }` | `{ sorts, groupings, sort, group, sections }` | `playlists` 是用户的全部歌单，按音乐源的顺序，每个是 `{ id, name, sortName, owner, trackCount, plays, mine, saved, fixed, created?, themes? }`。`sortName` 用来比较 A–Z 顺序（中文是拼音）。`created` 用用户的时区。`sort` 和 `group` 是用户刚选的选项 id；没给就沿用上次的选择，由插件自己记住。`sorts` 和 `groupings` 是可选项 `[{ id, label }]`。`sections` 是 `[{ title, ids }]`，`title` 为空就不显示标题。没列出的歌单显示在最后。 |
+| `playlistGroups` | `{ source, id }` | `{ groups: string[], group: string }` | 可选。歌单能移到的分组，以及它现在所在的分组。和 `setPlaylistGroup` 一起提供时，歌单菜单里会有「移到分组」。 |
+| `setPlaylistGroup` | `{ source, id, group }` | | 可选。把歌单放进分组；`group` 为空就移出。之后应用会重新整理歌单。 |
+
 ### 播放
 
 | 函数 | 参数 | 返回 | 说明 |
@@ -589,6 +599,8 @@ type Playlist = {
   mine?: boolean;             // 自己创建的
   saved?: boolean;            // 收藏的别人的
   fixed?: boolean;            // 自己的但不能改（比如「我喜欢的音乐」）
+  created?: string;           // 创建时间；有它，音乐库才能按创建时间排序和分组
+  themes?: string[];          // 歌单的主题，最贴切的在前（比如心情、曲风）；音乐库按第一个分组
   tracks?: Track[];
 };
 

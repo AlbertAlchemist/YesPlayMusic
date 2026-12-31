@@ -301,3 +301,10 @@ func LyricBoth() string                   { return t("lyricBoth") }
 func LyricTranslationOnly() string        { return t("lyricTranslationOnly") }
 func SettingsDynamicBackdrop() string     { return t("settingsDynamicBackdrop") }
 func SettingsDynamicBackdropHint() string { return t("settingsDynamicBackdropHint") }
+func PlaylistSortBy() string              { return t("playlistSortBy") }
+func PlaylistGroupBy() string             { return t("playlistGroupBy") }
+func PlaylistNewGroup() string            { return t("playlistNewGroup") }
+func PlaylistGroupNameHint() string       { return t("playlistGroupNameHint") }
+func MenuMoveToGroup() string             { return t("menuMoveToGroup") }
+func MenuLeaveGroup() string              { return t("menuLeaveGroup") }
+func CapOrganizePlaylists() string        { return t("capOrganizePlaylists") }

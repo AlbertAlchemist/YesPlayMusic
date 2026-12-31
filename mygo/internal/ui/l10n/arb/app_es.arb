@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "La salida de consola, los eventos de ciclo de vida y los resultados de llamadas de esta sesión aparecerán aquí",
   "explicitContent": "Contenido explícito",
   "settingsDynamicBackdrop": "Fondo desenfocado",
-  "settingsDynamicBackdropHint": "Usar la portada desenfocada como fondo en Reproduciendo"
+  "settingsDynamicBackdropHint": "Usar la portada desenfocada como fondo en Reproduciendo",
+  "playlistSortBy": "Ordenar playlists",
+  "playlistGroupBy": "Agrupar playlists",
+  "playlistNewGroup": "Nuevo grupo",
+  "playlistGroupNameHint": "Nombre del grupo, p. ej. Estudio",
+  "menuMoveToGroup": "Mover a un grupo",
+  "menuLeaveGroup": "Quitar del grupo",
+  "capOrganizePlaylists": "Organizar playlists"
 }

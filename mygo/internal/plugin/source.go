@@ -70,6 +70,9 @@ const (
 	OpPlayEnded          Op = "playEnded"
 	OpPlayback           Op = "playback"
 	OpLyricsChanged      Op = "lyricsChanged"
+	OpOrganizePlaylists  Op = "organizePlaylists"
+	OpPlaylistGroups     Op = "playlistGroups"
+	OpSetPlaylistGroup   Op = "setPlaylistGroup"
 )
 
 // KnownOps are the ops the app uses; other exports are the plugin's own.
@@ -79,7 +82,7 @@ var KnownOps = []Op{OpSignIn, OpSignOut, OpAccount, OpTestConnection, OpProfile,
 	OpSavePlaylist, OpCreatePlaylist, OpRenamePlaylist, OpDeletePlaylist, OpAddToPlaylist,
 	OpRemoveFromPlaylist, OpMovePlaylistTrack, OpLyrics, OpLookupLyrics, OpStream, OpSimilar, OpStation, OpDislike,
 	OpTrackMenu, OpMenuAction, OpComments, OpPostComment, OpLikeComment, OpNowPlaying, OpScrobble,
-	OpPlayEnded, OpPlayback, OpLyricsChanged}
+	OpPlayEnded, OpPlayback, OpLyricsChanged, OpOrganizePlaylists, OpPlaylistGroups, OpSetPlaylistGroup}
 
 // CallTrace is one call for the diagnostics page: never its arguments or
 // what it returned.

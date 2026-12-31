@@ -461,6 +461,16 @@ Use ES module `export` to expose functions by operation name. The app only calls
 
 For `movePlaylistTrack`, `to` is the final zero-based position of the moved item after removing the item at `from`.
 
+### Organizing the library's playlists
+
+A plugin that isn't a music source can sort and group the playlists of the source in use. The first enabled plugin that exports `organizePlaylists` is asked; its choices show as two dropdowns over the playlists, and without such a plugin playlists stay in the order of their source. [playlist-organizer](../plugins/playlist-organizer) is a complete example.
+
+| Function | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| `organizePlaylists` | `{ source, playlists, sort?, group? }` | `{ sorts, groupings, sort, group, sections }` | `playlists` are all of the user's, in the order of their source, each `{ id, name, sortName, owner, trackCount, plays, mine, saved, fixed, created?, themes? }`. `sortName` is the name to compare for A–Z order (Chinese as pinyin). `created` is in the user's time zone. `sort` and `group` are the ids of what the user just chose; when absent, go on with what was chosen last, which the plugin remembers itself. `sorts` and `groupings` are the choices, `[{ id, label }]`. `sections` is `[{ title, ids }]`, with an empty `title` for no heading. Playlists left out are shown last. |
+| `playlistGroups` | `{ source, id }` | `{ groups: string[], group: string }` | Optional. The user's groups a playlist can be moved to, and the one it is in. With `setPlaylistGroup` it adds Move to Group to a playlist's menu. |
+| `setPlaylistGroup` | `{ source, id, group }` | | Optional. Puts a playlist in a group, or takes it out when `group` is empty. The playlists are organized again afterwards. |
+
 ### Playback
 
 | Function | Parameters | Returns | Description |
@@ -591,6 +601,8 @@ type Playlist = {
   mine?: boolean;             // Created by the user
   saved?: boolean;            // Saved from another user
   fixed?: boolean;            // Owned but not editable (e.g. Liked Songs)
+  created?: string;           // When it was created; lets the library sort and group playlists by it
+  themes?: string[];          // What it is for, most fitting first (e.g. a mood or genre); the library groups playlists by the first
   tracks?: Track[];
 };
 

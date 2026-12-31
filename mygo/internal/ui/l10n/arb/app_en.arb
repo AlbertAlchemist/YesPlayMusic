@@ -670,5 +670,12 @@
   "pluginDiagnosticsEmptySub": "Console output, lifecycle events, and call results from this app session will appear here",
   "explicitContent": "Explicit content",
   "settingsDynamicBackdrop": "Blurred background",
-  "settingsDynamicBackdropHint": "Use the blurred album cover as the background on Now Playing"
+  "settingsDynamicBackdropHint": "Use the blurred album cover as the background on Now Playing",
+  "playlistSortBy": "Sort playlists",
+  "playlistGroupBy": "Group playlists",
+  "playlistNewGroup": "New Group",
+  "playlistGroupNameHint": "Group name, e.g. Study",
+  "menuMoveToGroup": "Move to Group",
+  "menuLeaveGroup": "Remove from Group",
+  "capOrganizePlaylists": "Organize playlists"
 }
